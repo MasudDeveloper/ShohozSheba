@@ -29,9 +29,12 @@ class DashboardController extends Controller
         // Calculate rate/percentage or success rate
         $successRate = $totalOrders > 0 ? round(($completedOrders / $totalOrders) * 100) : 100;
 
-        // Categories with services
+        // Categories with services (include upcoming tin_certificate & marksheet_maker even when inactive)
         $categories = ServiceCategory::with(['services' => function ($query) {
-            $query->where('is_active', true)->orderBy('order_position');
+            $query->where(function ($q) {
+                $q->where('is_active', true)
+                  ->orWhereIn('slug', ['tin_certificate', 'marksheet_maker']);
+            })->orderBy('order_position');
         }])->where('is_active', true)->orderBy('order_position')->get();
 
         // Active Notices

@@ -54,6 +54,9 @@ class AutoMakerController extends Controller
     public function marksheet()
     {
         $service = Service::where('slug', 'marksheet_maker')->first();
+        if ($service && !$service->is_active) {
+            return redirect()->route('dashboard')->with('error', 'একাডেমিক মার্কশিট সেবাটি বর্তমানে আপকামিং (অ্যাডমিন কর্তৃক বন্ধ রাখা হয়েছে)।');
+        }
         $user = Auth::user();
         $price = $service ? $service->getPriceForUser($user) : 20.00;
         $history = DocumentRecord::where('user_id', $user->id)->where('document_type', 'marksheet')->latest()->take(10)->get();
@@ -64,6 +67,9 @@ class AutoMakerController extends Controller
     public function tin()
     {
         $service = Service::where('slug', 'tin_certificate')->first();
+        if ($service && !$service->is_active) {
+            return redirect()->route('dashboard')->with('error', 'ই-টিন (e-TIN) সার্টিফিকেট সেবাটি বর্তমানে আপকামিং (অ্যাডমিন কর্তৃক বন্ধ রাখা হয়েছে)।');
+        }
         $user = Auth::user();
         $price = $service ? $service->getPriceForUser($user) : 15.00;
         $history = DocumentRecord::where('user_id', $user->id)->where('document_type', 'tin')->latest()->take(10)->get();
@@ -83,6 +89,9 @@ class AutoMakerController extends Controller
     public function vaccine()
     {
         $service = Service::where('slug', 'vaccine_card')->first();
+        if ($service && !$service->is_active) {
+            return redirect()->route('dashboard')->with('error', 'সুরক্ষা ভ্যাকসিন কার্ড সেবাটি বর্তমানে বন্ধ রয়েছে।');
+        }
         $user = Auth::user();
         $price = $service ? $service->getPriceForUser($user) : 15.00;
         $history = DocumentRecord::where('user_id', $user->id)->where('document_type', 'vaccine')->latest()->take(10)->get();
@@ -112,6 +121,12 @@ class AutoMakerController extends Controller
 
         $user = Auth::user();
         $service = Service::where('slug', $request->service_slug)->first();
+        if ($service && !$service->is_active) {
+            return response()->json([
+                'success' => false,
+                'message' => 'দুঃখিত! এই সেবাটি বর্তমানে আপকামিং / সাময়িকভাবে বন্ধ রয়েছে।',
+            ], 403);
+        }
         $price = $service ? $service->getPriceForUser($user) : 0.00;
 
         if ($price > 0 && !$user->hasSufficientBalance($price)) {

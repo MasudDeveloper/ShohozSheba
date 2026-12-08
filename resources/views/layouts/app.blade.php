@@ -179,34 +179,6 @@
                 </div>
             </div>
 
-            <!-- Dropdown 5: ক্লোন ও অটোমেটেড সনদ মেকার (Most popular) -->
-            <div class="space-y-1">
-                <button @click="openMenu = openMenu === 'clone' ? '' : 'clone'"
-                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition text-slate-700 hover:bg-slate-100/80"
-                        :class="openMenu === 'clone' ? 'bg-rose-50 text-rose-700 font-bold' : ''">
-                    <div class="flex items-center gap-3">
-                        <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs">
-                            <i class="fa-solid fa-stamp"></i>
-                        </span>
-                        <span>ক্লোন ও অটো সনদ মেকার</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-50 text-rose-700 font-bold">১০+</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" :class="openMenu === 'clone' ? 'rotate-180' : ''"></i>
-                    </div>
-                </button>
-                <div x-show="openMenu === 'clone'" x-collapse class="pl-11 pr-2 space-y-1 py-1 text-[11px] font-medium text-slate-600">
-                    <a href="{{ route('maker.nid') }}" class="block py-1.5 hover:text-rose-600 transition">• NID কার্ড মেকার (Old NID)</a>
-                    <a href="{{ route('maker.smart_card') }}" class="block py-1.5 hover:text-rose-600 transition">• স্মার্ট NID কার্ড মেকার (New NID V2)</a>
-                    <a href="{{ route('maker.birth_v1') }}" class="block py-1.5 hover:text-rose-600 transition">• ডিজিটাল জন্ম নিবন্ধন V1</a>
-                    <a href="{{ route('maker.birth_v2') }}" class="block py-1.5 hover:text-rose-600 transition">• ডিজিটাল জন্ম নিবন্ধন V2</a>
-                    <a href="{{ route('maker.trade') }}" class="block py-1.5 hover:text-rose-600 transition">• ই-ট্রেড লাইসেন্স (DNCC/DSCC)</a>
-                    <a href="{{ route('maker.tin') }}" class="block py-1.5 hover:text-rose-600 transition">• ই-টিন (e-TIN) সার্টিফিকেট</a>
-                    <a href="{{ route('maker.marksheet') }}" class="block py-1.5 hover:text-rose-600 transition">• একাডেমিক মার্কশিট জেনারেটর</a>
-                    <a href="{{ route('maker.vaccine') }}" class="block py-1.5 hover:text-rose-600 transition">• সুরক্ষা ভ্যাকসিন কার্ড</a>
-                </div>
-            </div>
-
             <!-- Free Services -->
             <div class="space-y-1">
                 <a href="{{ route('maker.signature') }}" 

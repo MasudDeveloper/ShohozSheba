@@ -366,7 +366,12 @@
                                         <i class="fa-solid {{ $cfg['icon'] }}"></i>
                                     </div>
 
-                                    @if($service->type === 'auto')
+                                    @if(!$service->is_active)
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-700 border border-amber-200 uppercase flex items-center gap-1">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                            আপকামিং
+                                        </span>
+                                    @elseif($service->type === 'auto')
                                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-200 uppercase flex items-center gap-1">
                                             <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                                             অটো মেকার
@@ -400,7 +405,12 @@
                                     </div>
                                 </div>
 
-                                @if($service->type === 'auto' && $service->route_name)
+                                @if(!$service->is_active)
+                                    <span class="px-4 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-not-allowed">
+                                        <i class="fa-regular fa-clock text-[10px]"></i>
+                                        <span>শীঘ্রই আসছে</span>
+                                    </span>
+                                @elseif($service->type === 'auto' && $service->route_name)
                                     <a href="{{ route($service->route_name) }}" 
                                        class="px-4 py-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 text-white rounded-xl text-xs font-bold transition shadow-sm shadow-rose-500/20 flex items-center gap-1.5 transform active:scale-95">
                                         <span>মেক করুন</span>
