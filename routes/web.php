@@ -89,6 +89,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/orders/{order}/read-messages', [AdminController::class, 'markOrderMessagesRead'])->name('orders.read_messages');
         Route::delete('/orders/{order}', [AdminController::class, 'destroyOrder'])->name('orders.destroy');
 
+        Route::get('/clones', [AdminController::class, 'clones'])->name('clones.index');
+        Route::delete('/clones/records/{record}', [AdminController::class, 'destroyCloneRecord'])->name('clones.records.destroy');
+
         Route::get('/services', [AdminController::class, 'services'])->name('services.index');
         Route::post('/services', [AdminController::class, 'storeService'])->name('services.store');
         Route::post('/services/{service}/update', [AdminController::class, 'updateService'])->name('services.update');

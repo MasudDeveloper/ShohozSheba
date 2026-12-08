@@ -122,6 +122,18 @@
                 কনফিগারেশন ও সার্ভিস
             </div>
 
+            <!-- Dedicated Clone Services Control -->
+            <a href="{{ route('admin.clones.index') }}" 
+               class="flex items-center justify-between px-3.5 py-3 rounded-xl transition {{ request()->routeIs('admin.clones*') ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white font-black shadow-lg shadow-rose-600/30' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg {{ request()->routeIs('admin.clones*') ? 'bg-white/20 text-white' : 'bg-slate-800 text-rose-400' }} flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-stamp"></i>
+                    </span>
+                    <span>ক্লোন সার্ভিস কন্ট্রোল</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/30">নিজস্ব</span>
+            </a>
+
             <!-- Services, Pricing & Live Notice Control -->
             <a href="{{ route('admin.services.index') }}" 
                class="flex items-center justify-between px-3.5 py-3 rounded-xl transition {{ request()->routeIs('admin.services*') ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-black shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">

@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\SystemNotice;
 use App\Models\Setting;
+use App\Models\DocumentRecord;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -667,6 +668,37 @@ class AdminController extends Controller
         ];
 
         return view('admin.settings.index', compact('settings'));
+    }
+
+    public function clones()
+    {
+        $cloneServices = Service::where('type', 'auto')
+            ->orderBy('order_position')
+            ->orderBy('id')
+            ->get();
+
+        $totalCloneServices = $cloneServices->count();
+        $activeCloneServices = $cloneServices->where('is_active', true)->count();
+
+        $records = DocumentRecord::with('user')->latest()->paginate(20);
+        $totalGenerated = DocumentRecord::count();
+        $todayGenerated = DocumentRecord::whereDate('created_at', today())->count();
+
+        return view('admin.clones.index', compact(
+            'cloneServices',
+            'totalCloneServices',
+            'activeCloneServices',
+            'records',
+            'totalGenerated',
+            'todayGenerated'
+        ));
+    }
+
+    public function destroyCloneRecord(DocumentRecord $record)
+    {
+        $idNo = $record->identifier_no ?? $record->id;
+        $record->delete();
+        return back()->with('success', "ক্লোন রেকর্ড (#{$idNo}) সফলভাবে ডিলিট করা হয়েছে।");
     }
 
     public function updateSettings(Request $request)
